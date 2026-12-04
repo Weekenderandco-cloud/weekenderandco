@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Etsy sign-in</title>
+<style>body{font-family:Georgia,serif;background:#FBF7EF;color:#1F2A44;max-width:560px;margin:60px auto;padding:0 20px}textarea{width:100%;height:110px;font:13px monospace;padding:10px;box-sizing:border-box}button{background:#B03060;color:#fff;border:0;padding:12px 22px;font-size:16px;border-radius:6px;cursor:pointer}</style></head>
+<body><h1>Etsy sign-in</h1><p id="msg"></p><div id="box" hidden><textarea id="out" readonly></textarea><p><button id="copy">Copy sign-in code</button></p></div>
+<script>
+var q=new URLSearchParams(location.search),m=document.getElementById('msg');
+if(q.get('code')){m.textContent='Etsy approved the connection. Copy this one-time code and give it to Claude soon.';
+var o=document.getElementById('out');o.value=q.get('code')+' '+(q.get('state')||'');document.getElementById('box').hidden=false;
+history.replaceState(null,'',location.pathname);
+document.getElementById('copy').onclick=function(){o.select();(navigator.clipboard?navigator.clipboard.writeText(o.value):Promise.reject()).catch(function(){document.execCommand('copy')});this.textContent='Copied'};}
+else if(q.get('error')){m.textContent='Etsy returned an error: '+q.get('error')+' '+(q.get('error_description')||'');}
+else{m.textContent='This page receives the Etsy sign-in. Nothing to show yet.';}
+</script></body></html>
